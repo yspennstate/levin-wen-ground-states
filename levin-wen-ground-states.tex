@@ -1,0 +1,1043 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\loc}{\mathrm{loc}}
+
+\title{\bfseries The ground states of the Levin--Wen string-net models}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={The ground states of the Levin-Wen string-net models},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Levin--Wen models realise the Turaev--Viro theory of a unitary fusion category $\cC$ by commuting projections.
+On the infinite square lattice their anyon sectors are labelled by the simple objects $X$ of the Drinfeld centre
+$Z(\cC)$. We determine all their ground states. Each is a convex combination of states normal in the sector
+representations $\pi_X$, and those of type $X$ are the density matrices on the lowest eigenspace of the Hamiltonian
+in $\pi_X$, with eigenvalue $0$ if $X=\one$, $1$ if $X\neq\one$ and the object underlying $X$ contains the unit, and
+$2$ otherwise. In particular the expected number of excited plaquettes in a ground state is at most two. We first show that for
+every commuting Hamiltonian, in any dimension, the ground states are the states of least energy in each sector seen
+at the boundary of a finite region. For string nets, skein theory then shows that every such sector of a square is
+reached with little energy.
+If the edge constraints are also made terms of their own, with weight $J\ge0$, the energy of a sector
+other than the vacuum becomes $\min(n_X,J+2)$, where $n_X$ is read off from the image of $X$ in $\cC$.
+\end{abstract}
+
+\noindent\emph{Keywords:} string-net models, Levin--Wen model, ground states, anyons, superselection sectors,
+Drinfeld centre, commuting projector Hamiltonians.\quad \emph{MSC 2020:} 82B20, 46L60, 81R50, 18M20.
+
+\section{Introduction}\label{sec:intro}
+
+Levin and Wen \cite{LW05} attached to every unitary fusion category $\cC$ a lattice model whose terms are commuting
+projections and whose ground state is a condensate of string nets; on a closed surface its ground space is the
+state space of the Turaev--Viro theory of $\cC$ \cite{TV92,Kir11,KKR10}. These models are the standard exactly
+solvable examples of topological order in two dimensions. Here the lattice is the infinite square lattice, in the
+form used by Bols and Kj{\ae}r \cite{BK25} (see also \cite{Kja26}), who proved that the anyon sectors are in one-to-one correspondence with
+the simple objects of $Z(\cC)$. The question treated here is which states have no local excitation that lowers the
+energy. \phantomsection\label{n:4}A state $\omega$ of the quasi-local algebra is a \emph{ground state} if $\omega(x^*[H,x])\ge0$ for every
+local observable $x$ \cite{BR97}, \phantomsection\label{n:1}where $x^*$ is the adjoint of $x$. There is one state which satisfies every term \cite[Proposition~2.1]{BK25}, but in
+infinite volume there are further ground states, in which an excitation cannot be removed by any local operation.
+For the toric code they were described in \cite{AFH07,CNN18}, and Cha, Naaijkens and Nachtergaele determined all
+ground states of Kitaev's quantum double models of finite abelian groups \cite{CNN18}. \phantomsection\label{n:9}For every finite group $G$,
+Hamdan constructed ground states of the quantum double model \cite{Ham24}, and the whole set of ground states is
+determined in \cite{Shm26}. That model has the anyons of the
+string net of $G$-graded vector spaces but vertex and face terms of its own, and there a sector with flux class $C$
+and charge representation $\pi$ has lowest energy $[C\neq\{1\}]+[\pi\neq\mathrm{triv}]$.
+
+\leavevmode\phantomsection\label{n:2}Write $H=\sum_f(\one-B_f)$, the sum over the faces $f$ of the lattice. \phantomsection\label{n:5}Let $F:Z(\cC)\to\cC$ be the functor which
+forgets the half-braiding, \phantomsection\label{n:6}let $\pi_X$ be the irreducible representation of \cite{BK25} belonging to the sector
+$X\in\Irr Z(\cC)$, let $H_X$ be the Hamiltonian in $\pi_X$ (the sum of the commuting projections
+$\one-\pi_X(B_f)$), and let $E_X$ be its smallest eigenvalue.
+
+We prove that the ground states are the states of lowest energy in the anyon sectors, and we compute these
+energies. The proof of the following theorem is in \cref{sec:proof}.
+
+\begin{theorem}\label{thm:main}
+A state $\omega$ is a ground state of the Levin--Wen model of $\cC$ if and only if \phantomsection\label{n:7}there are positive trace class
+operators $\rho_X$, supported on $\ker(H_X-E_X)$, with $\sum_X\Tr\rho_X=1$ and
+\[
+\omega(x)=\sum_{X\in\Irr Z(\cC)}\Tr\bigl(\rho_X\,\pi_X(x)\bigr).
+\]
+One has $E_{\one}=0$, and for $X\neq\one$
+\[
+E_X=\begin{cases}1&\text{if }\cC(\one,F(X))\neq0,\\ 2&\text{otherwise.}\end{cases}
+\]
+Every ground state satisfies $\sum_f\omega(\one-B_f)=\sum_XE_X\Tr\rho_X\le2$.
+\end{theorem}
+
+In words: a ground state is a mixture of states, each with one total anyon type, and it never carries more than two
+excited plaquettes, however many anyon types the model has (\cref{fig:kinds}). \phantomsection\label{n:8}For example, let $\cC$ be the Fibonacci
+category, with simple objects $\one$ and $\tau$. Then $Z(\cC)$ has four simple objects, and their energies are $0$,
+$1$, $2$ and $2$. In the toric code, where $\cC$ is the category of $\ZZ/2$-graded vector spaces, the plaquette term
+of this lattice contains the matching of the two halves of each edge. So a charge costs one plaquette and a flux,
+which sits on a broken edge, costs two.
+
+The two excited plaquettes of a state with $E_X=2$ need not be neighbours, and no edge need be broken. In the
+Fibonacci case let $X=(\tau,1)$, where $Z(\cC)$ is identified with pairs of simple objects and $F$ with their tensor
+product. Two excitations of type $(\tau,\tau)$ on distant plaquettes, with all edges matched, can have total type
+$X$, since $\cC(\one,F(\tau,\tau))\neq0$ and $(\tau,\tau)\otimes(\tau,\tau)$ contains $X$; by \cref{thm:main} such a
+state is a ground state.
+
+In \cref{sec:edges} the edge constraints are also made terms of their own, of weight $J$. The energy of a
+sector other than the vacuum is then $\min(n_X,J+2)$, where $n_X$ counts the excited faces which are needed
+when no edge is broken.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \foreach \x in {0,5.2,10.4}{\foreach \i in {0,...,3}{\draw[gray!60] (\x+\i,0)--(\x+\i,3); \draw[gray!60] (\x,\i)--(\x+3,\i);}}
+  \fill[red!25] (6.2,1) rectangle (7.2,2);
+  \fill[red!25] (11.4,0.95) rectangle (12.4,2.05); \fill[red!25] (12.4,0.95) rectangle (13.4,2.05);
+  \foreach \i in {0,...,3}{\foreach \x in {0,5.2,10.4}{\foreach \j in {0,...,3}{\fill (\x+\i,\j) circle (1.5pt);}}}
+  \draw[red!70!black,very thick] (6.2,1) rectangle (7.2,2);
+  \draw[white,line width=2.6pt] (12.4,1.3)--(12.4,1.7);
+  \fill[red!70!black] (12.4,1.34) circle (1.8pt); \fill[red!70!black] (12.4,1.66) circle (1.8pt);
+  \node at (1.5,-0.7) {$X=\one$};
+  \node at (6.7,-0.7) {$\cC(\one,F(X))\neq0$};
+  \node at (11.9,-0.7) {$\cC(\one,F(X))=0$};
+\end{tikzpicture}
+\caption{What a ground state of type $X$ looks like (\cref{thm:main}): no excited plaquette, one excited plaquette,
+or two excited plaquettes, drawn here as the two beside an edge whose halves carry different labels. The excited
+plaquettes can be anywhere, in any superposition.}\label{fig:kinds}
+\end{figure}
+
+The proof has a general part and a part about string nets. The general part (\cref{thm:commuting}) holds for every
+Hamiltonian made of commuting terms, on any lattice and in any dimension. There $\omega$ is a ground state if and only
+if in every finite region its energy is the smallest one compatible with the sector of the region's boundary. For
+classical spins the statement is familiar: one minimises the energy with the boundary configuration held fixed.
+Fannes and Werner showed that such a description by boundary conditions fails for general quantum interactions
+\cite{FW95}. For commuting terms it holds, with the boundary configuration replaced by a central projection of an
+algebra attached to the boundary. The theorem sharpens, for commuting terms, the principle of minimal local energy of
+Bratteli, Kishimoto and Robinson \cite{BKR78}.
+
+The part about string nets (\cref{sec:ring}) shows that in every boundary sector of a square there is a state with at
+most two excited plaquettes, apart from those which are excited because a string is broken on the boundary. Hence the
+total energy of any ground state is at most $2$. The classification then follows from the sector theory
+of \cite{BK25}.
+
+The idea behind the bound is geometric. Cut the edge between two neighbouring plaquettes and stop asking for these
+two. What is left is a hole with two marked points, one on each half of the cut edge, and a string of any type can
+end there. So whatever the boundary of a square says about the charge inside, a pair of excited plaquettes in the
+middle can absorb it.
+
+The paper is organised as follows, and the notation is collected in \cref{sec:notation}, after the references.
+\begin{center}
+\begin{tabular}{llp{3.1cm}}
+\toprule
+section & content & uses\\
+\midrule
+\cref{sec:commuting} & commuting Hamiltonians and boundary sectors & no string nets\\
+\cref{sec:model} & the model and four borrowed facts & \cite{BK25}\\
+\cref{sec:ring} & every boundary sector of a square is cheap & \cref{sec:commuting,sec:model}\\
+\cref{sec:proof} & proof of \cref{thm:main} & \cref{sec:model,sec:ring}\\
+\cref{sec:edges} & edge constraints as separate terms & \cref{sec:ring,sec:proof}\\
+\cref{sec:examples} & examples and open problems & \cref{thm:main}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Ground states of commuting Hamiltonians}\label{sec:commuting}
+
+\phantomsection\label{n:10}Let $\Lambda$ be a countable set of sites, each carrying a finite dimensional Hilbert space, $\cA_R$ the algebra of
+operators on the sites of a finite set $R$, and $\cA$ the quasi-local algebra. \phantomsection\label{n:3}Let $h_t$, $t\in I$, be self-adjoint
+elements, each in some $\cA_{R_t}$ with $R_t$ finite, which commute with one another; every site lies in at least
+one and at most finitely many of the sets $R_t$ (a term may be zero). For a local observable $x$ the commutator
+$[H,x]=\sum_t[h_t,x]$ is a finite sum, and $\omega$ is a ground state if $\omega(x^*[H,x])\ge0$ for all local $x$.
+
+\phantomsection\label{n:11}For a finite set $L\subset I$ of terms put $R=\bigcup_{t\in L}R_t$ and $H_L=\sum_{t\in L}h_t\in\cA_R$. Let $\cB$ be
+a $*$-subalgebra of $\cA_R$ containing $\one$ and $H_L$, all of whose elements commute with $h_s$ for every
+$s\notin L$. \phantomsection\label{n:12}Let $z_r$ be the minimal central projections of $\cB$, so that $\cB z_r$ is a full matrix algebra, let
+$m_r$ be the smallest eigenvalue of $H_Lz_r$ on the range of $z_r$, and put $E^{\cB}_L=\sum_rm_rz_r$.
+
+\begin{lemma}\label{lem:kraus}
+\phantomsection\label{n:13}One has $H_L\ge E^{\cB}_L$, and there are $K_j\in\cB$ with $\sum_jK_j^*K_j=\one$ and $\sum_jK_j^*H_LK_j=E^{\cB}_L$. Hence
+every ground state satisfies $\omega(H_L)=\omega(E^{\cB}_L)$.
+\end{lemma}
+
+\begin{proof}
+On the range of $z_r$ the space splits as $\CC^{n_r}\otimes\CC^{k_r}$ with $\cB z_r=M_{n_r}\otimes\one$, so
+$H_Lz_r=h_r\otimes\one$ with $\min\operatorname{spec}h_r=m_r$. \phantomsection\label{n:30}The inequality follows (\cref{fig:kraus}). Let $\xi_r$ be a unit
+eigenvector of $h_r$ with eigenvalue $m_r$, $(e_a)$ an orthonormal basis of $\CC^{n_r}$, and
+$K_{r,a}=(|\xi_r\rangle\langle e_a|\otimes\one)z_r\in\cB$. Then $\sum_aK_{r,a}^*K_{r,a}=z_r$ and
+$\sum_aK_{r,a}^*H_LK_{r,a}=m_rz_r$. Each $K=K_{r,a}$ commutes with $h_s$ for $s\notin L$, so $[H,K]=[H_L,K]$. Hence
+$0\le\sum_{r,a}\omega(K_{r,a}^*[H,K_{r,a}])=\omega(E^{\cB}_L)-\omega(H_L)$, and the reverse inequality is
+$H_L\ge E^{\cB}_L$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \foreach \x/\r/\low in {0/1/0, 3.6/2/0.7, 7.2/3/1.4} {
+    \draw[rounded corners,gray] (\x-0.3,-0.45) rectangle (\x+2.55,3.6);
+    \node at (\x+1,-0.85) {the range of $z_\r$};
+    \draw[very thick,blue] (\x+0.3,\low) -- (\x+1.7,\low);
+    \node[right] at (\x+1.7,\low) {$m_\r$};
+    \draw[thick] (\x+0.3,\low+0.9) -- (\x+1.7,\low+0.9);
+    \draw[thick] (\x+0.3,\low+1.8) -- (\x+1.7,\low+1.8);
+    \draw[->,thick,red!70!black] (\x+0.75,\low+0.85) -- (\x+0.75,\low+0.08);
+    \draw[->,thick,red!70!black] (\x+1.25,\low+1.75) -- (\x+1.25,\low+0.08);
+  }
+  \draw[->] (-1.15,-0.3) -- (-1.15,3.3) node[above] {energy};
+\end{tikzpicture}
+\caption{The operators $K_{r,a}$ of \cref{lem:kraus} in three blocks of $\cB$, with the eigenvalues of $h_r$
+drawn as levels. Each operator sends one basis vector of its block to the eigenvector of lowest eigenvalue $m_r$
+and annihilates the other blocks.}\label{fig:kraus}
+\end{figure}
+
+The largest choice is the algebra $\cB_L$ of all elements of $\cA_R$ which commute with $h_s$ for all $s\notin L$.
+\phantomsection\label{n:31}Write $E_L$ for $E^{\cB_L}_L$, and let $\partial L$ be the set of sites of $R$ which lie in some $R_s$ with
+$s\notin L$.
+
+\begin{theorem}\label{thm:commuting}
+The operator $E_L$ lies in $\cA_{\partial L}$, and $\omega$ is a ground state if and only if
+$\omega(H_L)=\omega(E_L)$ for every finite set of terms $L$.
+\end{theorem}
+
+\begin{proof}
+For each $s\notin L$ with $R_s$ meeting $R$ write $h_s=\sum_iX_{s,i}\otimes Y_{s,i}$ with $X_{s,i}\in\cA_{R\cap R_s}$ and the
+$Y_{s,i}$ linearly independent self-adjoint operators on $R_s\setminus R$; then the $X_{s,i}$ are self-adjoint. An
+element $b\in\cA_R$ commutes with $h_s$ exactly when it commutes with all $X_{s,i}$. So $\cB_L$ is the commutant in
+$\cA_R$ of the $*$-algebra $\cT$ generated by $\one$ and all the $X_{s,i}$, and its centre is
+$\cT'\cap\cT''=\cT'\cap\cT$, the centre of $\cT$. Since $\cT\subset\cA_{\partial L}$, the projections $z_r$, and
+with them $E_L$, lie in $\cA_{\partial L}$. Also $H_L\in\cB_L$.
+
+Necessity is \cref{lem:kraus}. For sufficiency let $x$ be \phantomsection\label{n:32}local, supported on a finite set $S$, and take $L$ to
+contain every term whose support meets $S$. Then $S\subset R\setminus\partial L$, so $x$ commutes with $E_L$, and
+$[H,x]=[H_L,x]$. The operator $P=H_L-E_L$ is positive with $\omega(P)=0$, so $\omega(yP)=0$ for all $y\in\cA$ by the
+Cauchy--Schwarz inequality. Hence
+\[
+\omega(x^*[H,x])=\omega(x^*H_Lx)-\omega(x^*xH_L)=\omega(x^*H_Lx)-\omega(x^*xE_L)=\omega(x^*Px)\ge0.\qedhere
+\]
+\end{proof}
+
+The sets which occur here are drawn in \cref{fig:region}. For classical interactions (all $h_t$ diagonal in a product basis) $\cT$ consists of the functions of the boundary
+configuration which the outer terms can see, and $E_L$ is the least energy over the configurations which they cannot
+tell apart (\cref{fig:ising}). A state which satisfies all terms has $E_L=0$
+on its own boundary sectors.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_region}
+\caption{The sets of \cref{thm:commuting} for terms which sit on the faces of a square lattice, with sites at the vertices. Here $L$ has six terms, $R$ is the union of their supports, and $\partial L$ consists of the sites of $R$ which also lie in the support of a term outside $L$. The operator $E_L$ acts on the red sites only.}\label{fig:region}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_ising}
+\caption{The classical case. Six spins in a row, $L$ the five terms $(1-\sigma_i\sigma_{i+1})/2$ between them, and the two end spins (red) the boundary. For each boundary condition a configuration of least energy is shown: $E_L$ is $0$ if the end spins agree and $1$ if they do not.}\label{fig:ising}
+\end{figure}
+
+
+\section{The model}\label{sec:model}
+
+\phantomsection\label{n:14}We follow \cite{BK25}. Let $\cC$ be a unitary fusion category, $\Irr\cC$ a set of representatives of its simple
+objects, $d_a$ their dimensions and $D^2=\sum_ad_a^2$. \phantomsection\label{n:15}A site is a vertex $v$ of $\ZZ^2$, with space
+$\cH_v=\bigoplus_{a,b,c,d\in\Irr\cC}\cC(a\otimes b\to c\otimes d)$; the four labels sit on the four edges at $v$
+(\cref{fig:model}).
+\phantomsection\label{n:16}For an edge $e=(u,v)$ let $A_e$ be the projection onto the states in which $u$ and $v$ give $e$ the same label. For
+a face $f$, $B_f$ vanishes unless $A_e=\one$ on the four edges of $f$, and then inserts the loop
+$D^{-2}\sum_ad_a\,(a\text{-loop})$ into $f$ and resolves it into the edges of $f$ (\cref{fig:resolve}). The $B_f$ are commuting
+projections \cite[Lemma~4.5]{BK25}, $B_f\le A_e$ for the edges $e$ of $f$, and $H=\sum_f(\one-B_f)$; this differs
+from the Hamiltonian $-\sum_fB_f$ of \cite{BK25} by a constant.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (-0.9,0)--(0.9,0) (0,-0.9)--(0,0.9);
+  \fill (0,0) circle (2.2pt);
+  \node[left] at (-0.9,0) {$a$}; \node[below] at (0,-0.9) {$b$}; \node[above] at (0,0.9) {$c$}; \node[right] at (0.9,0) {$d$};
+  \node at (0.62,0.3) {$\psi$};
+  \node at (0,-1.7) {a site};
+  \begin{scope}[xshift=3.6cm,yshift=-0.7cm]
+    \draw[thick] (0,0) rectangle (1.4,1.4);
+    \foreach \p in {(0,0),(1.4,0),(0,1.4),(1.4,1.4)}{\fill \p circle (2.2pt);}
+    \draw[blue!70!black,thick] (0.7,0.7) circle (0.42);
+    \node[blue!70!black] at (0.7,0.7) {$a$};
+    \node at (0.7,-1.0) {a face: $B_f$ inserts the loop};
+  \end{scope}
+  \begin{scope}[xshift=9.2cm]
+    \draw[thick] (-0.9,0)--(-0.12,0) (0.12,0)--(0.9,0);
+    \fill (-0.9,0) circle (2.2pt) (0.9,0) circle (2.2pt);
+    \node[above] at (-0.4,0) {$a$}; \node[above] at (0.4,0) {$a'$};
+    \node at (0,-1.7) {an edge: $A_e$ asks $a=a'$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The degrees of freedom. A site carries a morphism $\psi:a\otimes b\to c\otimes d$, and each edge gets a
+label from both of its end points.}\label{fig:model}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) node[below] {$a$} -- (0,2.4) (0.7,0) node[below] {$b$} -- (0.7,2.4);
+  \node at (2.2,1.2) {$\displaystyle=\ \sum_c$};
+  \begin{scope}[xshift=3.5cm]
+    \draw[thick] (0,0) node[below] {$a$} -- (0.5,0.7) (1,0) node[below] {$b$} -- (0.5,0.7)
+      (0.5,0.7) -- node[right] {$c$} (0.5,1.7)
+      (0.5,1.7) -- (0,2.4) node[above] {$a$} (0.5,1.7) -- (1,2.4) node[above] {$b$};
+    \fill (0.5,0.7) circle (2pt) (0.5,1.7) circle (2pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{The identity by which a strand of the loop is joined to a strand of an edge: $a\otimes b$ is a sum over
+the simple objects $c$ in it. The two vertices stand for an isometry $c\to a\otimes b$ and its adjoint, summed
+over an orthonormal basis of such isometries.}\label{fig:resolve}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:17}A \emph{region} $C$ is a subcomplex of the square lattice: vertices, edges and faces, with the boundary of each cell
+of $C$ in $C$. Its surface $\Sigma_C$ is a small thickening of $C$; the edges of $\ZZ^2$ which leave it give marked
+points on its boundary, two of them for an edge whose end points lie in $C$ while the edge does not
+(\cref{fig:surface}). We use the following facts.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_surface}
+\caption{A region $C$, here one face with its four edges and two further edges, and its surface. The dashed edges are the edges of $\mathbb Z^2$ which are not in $C$ and have an end point in $C$; they give the marked points.}\label{fig:surface}
+\end{figure}
+
+
+\begin{itemize}
+\item[(F1)] The vectors of the sites of a finite region $C$ which satisfy $A_e=\one$ for the edges and $B_f=\one$
+\phantomsection\label{n:18}for the faces of $C$ form the skein module $A(\Sigma_C)$, unitarily; gluing diagrams along a boundary circle or
+interval of $\Sigma_C$ gives $*$-representations of the corresponding tube algebras, and these commute with the
+$B_f$, $f\in C$, and with gluings along disjoint parts of the boundary
+\cite[Lemma~4.1, Proposition~4.4, Lemma~4.5 and Section~4.4]{BK25}. A gluing along an interval is the gluing
+along the whole circle of the diagram which is the identity at the other marked points.
+\item[(F2)] The simple modules of the tube algebra of a circle are indexed by $\Irr Z(\cC)$. In the skein module of
+an annulus the module $X$ occurs on the outer circle for suitable labels on the two circles; with no marked point on
+the inner circle it occurs exactly when $\cC(\one,F(X))\neq0$. The types seen on the two circles of an annulus
+determine each other, one being the dual of the other \cite[Propositions~3.4 and~3.5]{BK25}, and the condition
+$\cC(\one,F(X))\neq0$ is unchanged if $X$ is replaced by its dual. That the tube modules are indexed by $Z(\cC)$ goes
+back to \cite{Izu00,Mug03}.
+\item[(F3)] For each $X\in\Irr Z(\cC)$ there is a pure state which satisfies $B_f$ for all faces except the two
+next to a chosen edge and whose representation $\pi_X$ is in the sector $X$. The representations $\pi_X$ are
+irreducible, independent of the edge up to equivalence, and inequivalent for different $X$; $\pi_{\one}$ is the
+representation of the state which satisfies all $B_f$, and no other state does
+\cite[Proposition~2.1, Theorem~2.3, Section~5.2 and Propositions~7.9 and~7.10]{BK25}.
+\item[(F4)] An irreducible representation $\pi$ of $\cA$ with a unit vector $\Psi$ such that $\pi(B_f)\Psi=\Psi$
+for all faces $f$ outside a finite set is equivalent to some $\pi_X$, where $X$ (or its dual, according to the
+orientation convention) is the type of the tube module carried by $\Psi$, after a projection, on the inner circle of
+an annulus around that set. By (F2) it does not matter which of these annuli is used.
+\end{itemize}
+
+Fact (F4) is \cite[Proposition~8.2]{BK25} with a weaker hypothesis. That proposition is stated for irreducible anyon
+representations, and the property of these which its proof uses is the existence of the vector $\Psi$, supplied there
+by \cite[Proposition~8.1]{BK25}. The steps are as follows (\cref{fig:tube}). Take a square of faces so large that every face with its
+vertices outside it is one of the faces on which $B_f\Psi=\Psi$, and consider the action of the tube algebra on the
+inner boundary of the annuli between this square and larger ones. The images of the minimal central projections of the
+tube algebra add up to the projection which imposes the constraints along that boundary, and $\Psi$ satisfies these, so
+one of them, say the one belonging to $X$, does not annihilate $\Psi$. The normalised image of $\Psi$ defines a pure
+state with representation $\pi$ which satisfies $B_f=1$ for the faces outside the square, because the action of the tube
+algebra commutes with these $B_f$. By \cite[Lemma~4.11]{BK25} its restriction to the region outside the next larger
+square has maximally mixed boundary condition of type $X$, and by \cite[Proposition~5.2]{BK25} there is only one such
+state. The state of (F3) in the sector $X$, for an edge inside the square, has the same restriction, by
+\cite[Lemma~5.5 and Section~8.2]{BK25}. Two pure states which agree outside a finite region give
+equivalent representations \cite[Corollary~2.6.11]{BR87}, so $\pi$ is equivalent to $\pi_X$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.52]
+  \fill[orange!22] (0,0) rectangle (12,12);
+  \fill[white] (3,3) rectangle (9,9);
+  \foreach \i in {0,...,12} {\draw[gray!55] (\i,0) -- (\i,12) (0,\i) -- (12,\i);}
+  \foreach \x/\y in {4/4, 5/6, 6/5, 7/7, 6/7} {\fill[red!45] (\x,\y) rectangle (\x+1,\y+1);}
+  \draw[very thick] (0,0) rectangle (12,12);
+  \draw[very thick] (3,3) rectangle (9,9);
+  \draw[very thick,blue,dashed] (2.6,2.6) rectangle (9.4,9.4);
+  \node[right,red!70!black] at (12.8,8.8) {$\pi(B_f)\Psi=\Psi$ may fail};
+  \node[right,blue] at (12.8,6) {the tube algebra acts here};
+  \node[right,orange!70!black] at (12.8,3.2) {an annulus around the square};
+\end{tikzpicture}
+\caption{The proof of (F4). The red faces are those at which $\pi(B_f)\Psi=\Psi$ may fail. The tube algebra acts on
+the inner boundary of the annuli between a square around them and larger squares, and the central projection
+which does not annihilate $\Psi$ names the type $X$.}\label{fig:tube}
+\end{figure}
+
+\section{Every boundary sector of a square is cheap}\label{sec:ring}
+
+\phantomsection\label{n:19}Let $L$ be a square of $n\times n$ faces, $n\ge4$, $V$ its $(n+1)^2$ vertices, $Z$ the cycle of the $4n$ edges on
+its boundary, and $H_L=\sum_{f\in L}(\one-B_f)$. The faces outside $L$ which touch $V$ are the \emph{outer faces}:
+$4n$ of them share an edge with $Z$ and four touch a corner. \phantomsection\label{n:20}For $\mu\subset Z$ let
+$A_\mu=\prod_{e\in Z\setminus\mu}A_e\prod_{e\in\mu}(\one-A_e)$; these projections add up to $\one$. We say that the
+edges of $\mu$ are \emph{broken}. \phantomsection\label{n:33}Let $\Gamma_\mu$ be the region made of the vertices of $Z$ and the edges
+$Z\setminus\mu$. Its surface is an annulus if $\mu=\emptyset$ and a union of $|\mu|$ discs otherwise, one for each
+maximal unbroken arc (an arc may be a single vertex). Its marked points belong to edges leaving $V$ (\emph{outer
+points}), edges going into $L$, and the two halves of the broken edges (\cref{fig:arcs}). \phantomsection\label{n:21}Let $\cT_\mu$ be the algebra of operators on
+$A_\mu\cH_{\partial}$, where $\cH_\partial$ is the space of the sites of $Z$, obtained by gluing diagrams on the
+side of $\Sigma_{\Gamma_\mu}$ which carries the outer points: the tube algebra of the outer circle if
+$\mu=\emptyset$, and on each disc the algebra which changes the diagram at the outer points of that arc.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_arcs}
+\caption{The boundary cycle $Z$ of a square with three broken edges $\mu$ (red). What is left of $Z$ falls into three arcs, the components of $\Gamma_\mu$, and the simple modules of $\mathcal T_\mu$ choose one object $w_i$ for each arc. The faces $P_\mu$ next to the broken edges are excited in every state on which $A_\mu=1$.}\label{fig:arcs}
+\end{figure}
+
+\begin{lemma}\label{lem:outer}
+For an outer face $s$, $B_sA_\mu=0$ if $s$ has an edge in $\mu$, and otherwise $B_sA_\mu$ is a finite sum of
+products $x\otimes y$ with $x\in\cT_\mu$ and $y$ an operator on sites outside $V$. For $f\in L$, $B_f$ commutes
+with every $A_e$, $e\in Z$, and with $\cT_\mu$ on the range of $A_\mu$.
+\end{lemma}
+
+\begin{proof}
+$B_s\le A_e$ for the edges $e$ of $s$. If none of them is broken, resolve the loop of $B_s$ at the two edges of $s$
+which leave $V$ (for a corner face, the two edges of $s$ at the corner). This cuts it into a strand running along
+the outer side of $\Sigma_{\Gamma_\mu}$, between two outer points, and a diagram outside $V$. For the second claim,
+$B_f$ preserves the matching of every edge; if $f$ has an edge in $\mu$ then $B_fA_\mu=0$, and otherwise $B_f$ and
+$\cT_\mu$ act on opposite sides and commute by (F1) (\cref{fig:outer}).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_outer}
+\caption{The proof of \cref{lem:outer} for an outer face $s$ below an edge of $Z$. The loop of $B_s$ (left) is cut at the two edges which leave $V$: one strand runs along the outer side of $\Sigma_{\Gamma_\mu}$ and belongs to $\mathcal T_\mu$, and the rest acts outside $V$.}\label{fig:outer}
+\end{figure}
+
+
+These are boundary algebras in the sense of \cite{JNPW23}. Let $\cB=\{x\in\cA_V:\ [x,A_e]=0\ (e\in Z),\ xA_\mu\text{ commutes with }\cT_\mu\text{ for all }\mu\}$. By
+\cref{lem:outer} every element of $\cB$ commutes with all terms outside $L$, and $H_L\in\cB$. Its minimal central
+\phantomsection\label{n:23}projections are $z_{\mu,r}=A_\mu q_r$, where $q_r$ runs through the minimal central projections of $\cT_\mu$, so
+\phantomsection\label{n:22}$r$ is a simple module of $\cT_\mu$: an object $X\in\Irr Z(\cC)$ if $\mu=\emptyset$, and a choice of one simple
+object $w_i$ of $\cC$ for each arc if $\mu\neq\emptyset$, the module consisting of the diagrams in which the outer
+points of arc $i$ merge into a single strand $w_i$ (\cref{fig:module}). Let $m_{\mu,r}$ be the smallest eigenvalue of $H_L$ on the range
+of $z_{\mu,r}$, and \phantomsection\label{n:24}let $P_\mu$ be the set of faces of $L$ with an edge in $\mu$.
+
+\begin{lemma}\label{lem:cheap}
+One has $m_{\mu,r}\le|P_\mu|+2$ whenever $z_{\mu,r}\neq0$.
+\end{lemma}
+
+\begin{proof}
+Choose two faces $f_0,f_1$ of $L$ with a common edge $g$, neither touching $Z$. It is enough to find a vector
+$\Psi\neq0$ in the range of $z_{\mu,r}$ with $B_f\Psi=\Psi$ for every $f\in L$ outside $P_\mu\cup\{f_0,f_1\}$:
+then $\ip\Psi{H_L\Psi}\le(|P_\mu|+2)\|\Psi\|^2$, and $H_L$ commutes with $z_{\mu,r}$.
+
+Let $C$ be the region obtained from $L$ by removing the edges of $\mu$, the edge $g$, and the faces in
+$P_\mu\cup\{f_0,f_1\}$ (\cref{fig:square}). Its surface is a disc with one hole, around $f_0\cup f_1$, and, at each
+corner of $L$ both of whose edges in $Z$ are broken, a further small disc. A face in $P_\mu$ is not a hole, because
+it opens to the outside through its broken edge (see also \cref{fig:cases}). By (F1) it suffices to give a nonzero diagram on $\Sigma_C$ with
+different labels at the two halves of each broken edge, which lies in the module $r$.
+
+If $\mu=\emptyset$, the surface is an annulus whose inner circle carries the two halves of $g$. By (F2) the module
+$X$ occurs for suitable labels, which gives $\Psi$.
+
+If $\mu\neq\emptyset$, then $\cC$ has a simple object besides $\one$, since $A_\mu\neq0$. Label one outer point of
+arc $i$ by $w_i$ (or its dual, according to orientation) and its other outer points by $\one$. On a small disc at a
+corner, label the two halves of broken edges $\one$ and $w_i$, and join the outer points to them through $w_i$; on
+the other side of those two edges choose labels different from the ones just used. On every other broken edge choose
+two different labels. In the large component merge the outer points of each arc into $w_i$ and join these strands,
+and all remaining marked points, by a tree which ends on one half of $g$, labelled by a simple object $w$ contained
+in the product of the labels, the other half of $g$ being labelled $\one$. A tree with a nonzero morphism at its
+vertices is a nonzero element of the skein module \cite[Proposition~3.5]{BK25}. The diagram factors through $w_i$ at
+the outer points of arc $i$, so it lies in the module $r$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick,rounded corners=18pt] (0,0) rectangle (7,4);
+  \foreach \x in {1.4,2.8,4.2,5.6} {\fill (\x,4) circle (2pt);}
+  \draw[thick] (1.4,4) -- (2.8,2.6) (2.8,4) -- (2.8,2.6) (4.2,4) -- (2.8,2.6) (5.6,4) -- (3.5,1.9);
+  \draw[thick] (2.8,2.6) -- (3.5,1.9) -- node[right] {$w_i$} (3.5,0.9);
+  \fill (2.8,2.6) circle (2pt) (3.5,1.9) circle (2pt);
+  \draw[thick,fill=gray!15] (2.2,0.35) rectangle (4.8,0.9);
+  \node at (3.5,0.62) {\small the rest};
+  \foreach \x in {1.4,3.5,5.6} {\fill (\x,0) circle (2pt);}
+  \draw[thick] (1.4,0) -- (2.2,0.6) (3.5,0) -- (3.5,0.35) (5.6,0) -- (4.8,0.6);
+  \node[above] at (3.5,4.15) {outer points of one arc};
+  \node[below] at (3.5,-0.15) {the other marked points};
+\end{tikzpicture}
+\caption{A diagram of the module $r$ on the disc of one arc: the strands from its outer points merge into one
+strand $w_i$ before they meet the rest of the diagram. The algebra $\cT_\mu$ changes the diagram at the outer
+points only.}\label{fig:module}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82]
+  \foreach \i in {0,...,6}{\draw[gray!55] (\i,0)--(\i,6); \draw[gray!55] (0,\i)--(6,\i);}
+  \foreach \i in {0,...,6}{\draw[gray!55] (\i,0)--(\i,-0.35) (\i,6)--(\i,6.35) (0,\i)--(-0.35,\i) (6,\i)--(6.35,\i);}
+  % faces next to broken edges
+  \fill[red!22] (2,5) rectangle (3,6);
+  \fill[red!22] (5,1) rectangle (6,2);
+  % the two-face hole
+  \fill[blue!20] (2,2) rectangle (4,3);
+  \foreach \i in {0,...,6}{\fill (\i,0) circle (1.6pt) (\i,6) circle (1.6pt) (0,\i) circle (1.6pt) (6,\i) circle (1.6pt);}
+  % broken edges
+  \draw[white,line width=2.4pt] (2.3,6)--(2.7,6);
+  \draw[white,line width=2.4pt] (6,1.3)--(6,1.7);
+  \draw[white,line width=2.4pt] (3,2.15)--(3,2.85);
+  \draw[very thick] (3,6)--(6,6)--(6,2);
+  \draw[very thick] (6,1)--(6,0)--(0,0)--(0,6)--(2,6);
+  \node[blue!60!black] at (2.5,2.5) {$f_0$};
+  \node[blue!60!black] at (3.5,2.5) {$f_1$};
+  \node[red!60!black] at (2.5,5.5) {$P_\mu$};
+  \node[red!60!black] at (5.5,1.5) {$P_\mu$};
+  \draw[thick] (4.5,5.95)--(4.5,3.6)--(3.0,3.6);
+  \draw[thick] (1.0,0.05)--(1.0,3.6)--(3.0,3.6);
+  \fill (3.0,3.6) circle (1.6pt);
+  \draw[thick,->] (3.0,3.6)--(3.0,3.06);
+  \node[right] at (4.5,4.7) {$w_1$};
+  \node[left] at (1.0,1.4) {$w_2$};
+  \node[left] at (3.0,3.3) {$w$};
+  \node[right,font=\scriptsize] at (2.98,2.72) {$g$};
+\end{tikzpicture}
+\caption{The proof of \cref{lem:cheap} for two broken edges, the gaps in the boundary. The faces next to them,
+$P_\mu$, are excited in any case. The edge $g$ between the two other excited faces $f_0,f_1$ is removed from the
+region as well, so that these form one hole. The strands $w_i$, which carry the sector of the two arcs, are joined
+by a tree which ends on one half of $g$.}\label{fig:square}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_cases}
+\caption{Two cases of the proof of \cref{lem:cheap}. If no edge is broken the surface of $C$ is an annulus, and (F2) gives a diagram of type $X$ with suitable labels at the two halves of $g$. At a corner of $L$ both of whose edges in $Z$ are broken the corner vertex is an arc by itself, with two outer points and one half of each broken edge, labelled $\mathbf 1$ and $w_i$ in pairs.}\label{fig:cases}
+\end{figure}
+
+\begin{proposition}\label{prop:two}
+Every ground state satisfies $\sum_f\omega(\one-B_f)\le2$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:kraus} with the algebra $\cB$, and then \cref{lem:cheap},
+\[
+\omega(H_L)=\sum_{\mu,r}m_{\mu,r}\,\omega(z_{\mu,r})\le\sum_\mu(|P_\mu|+2)\,\omega(A_\mu)
+=2+\omega\Bigl(\sum_\mu|P_\mu|A_\mu\Bigr).
+\]
+\phantomsection\label{n:34}Let $Q$ be the set of faces of $L$ with an edge in $Z$. Then $\sum_\mu|P_\mu|A_\mu=\sum_{f\in Q}
+\bigl(\one-\prod_{e\in f\cap Z}A_e\bigr)\le\sum_{f\in Q}(\one-B_f)$ (\cref{fig:count}). Subtracting, $\sum_{f\in L\setminus Q}
+\omega(\one-B_f)\le2$. Here $L\setminus Q$ is the square of side $n-2$ with the same centre (\cref{fig:rings}), and $n$ is arbitrary.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \fill[red!28] (5,5) rectangle (6,6) (2,0) rectangle (3,1) (0,3) rectangle (1,4);
+  \foreach \i in {0,...,6} {\draw[gray!55] (\i,0) -- (\i,6) (0,\i) -- (6,\i);}
+  \draw[very thick] (0,0) rectangle (6,6);
+  \draw[thick,densely dashed] (1,1) rectangle (5,5);
+  \draw[white,line width=2.8pt] (5.25,6) -- (5.75,6) (6,5.25) -- (6,5.75) (2.25,0) -- (2.75,0) (0,3.25) -- (0,3.75);
+  \node[fill=white,inner sep=1.5pt] at (3,3) {$L\setminus Q$};
+  \node[right] at (6.5,5.5) {two broken edges, one face};
+  \node[right] at (6.5,1.5) {$Q$: the ring of faces along $Z$};
+\end{tikzpicture}
+\caption{Counting in the proof of \cref{prop:two}. Here $\mu$ has four broken edges, the gaps, and $P_\mu$ (red)
+has three faces, since a corner face with two broken edges counts once. Each red face lies in $Q$ and is
+excited.}\label{fig:count}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_rings}
+\caption{The proof of \cref{prop:two}. The energy on the outer ring $Q$ is at least what the broken edges force, so at most $2$ is left for the faces of the smaller square.}\label{fig:rings}
+\end{figure}
+
+
+\section{\texorpdfstring{Proof of \cref{thm:main}}{Proof of the theorem}}\label{sec:proof}
+
+We now combine the criterion of \cref{sec:commuting} with the energies found in \cref{sec:ring}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+The proof has four steps (\cref{fig:flow}). A pure ground state lives in one of the representations $\pi_X$. In a fixed
+sector the ground states are the lowest eigenvectors of $H_X$. Choquet's theorem then gives all ground states. The
+last step computes the numbers $E_X$.
+
+
+\begin{figure}[htbp]
+\centering
+\input{fig_flow}
+\caption{The four steps of the proof of \cref{thm:main}.}\label{fig:flow}
+\end{figure}
+
+\emph{Pure ground states.} \phantomsection\label{n:25}Let $\varphi$ be a pure ground state with Gelfand--Naimark--Segal triple $(\pi,\cH,\Omega)$. By
+\cref{prop:two} \phantomsection\label{n:35}there is a finite set $W$ of faces with $\sum_{f\notin W}\varphi(\one-B_f)<1$. The products of
+$\pi(B_f)$ over finite sets of faces outside $W$ decrease strongly to a projection $P$, and
+$\one-\prod B_f\le\sum(\one-B_f)$ for commuting projections gives $\ip\Omega{P\Omega}>0$. The unit vector
+$\Psi=P\Omega/\|P\Omega\|$ satisfies $\pi(B_f)\Psi=\Psi$ for all $f\notin W$. By (F4), $\pi$ is equivalent to some
+$\pi_X$, so $\varphi$ is the vector state of a unit vector $\Phi$ in the space $\cH_X$ of $\pi_X$.
+
+\emph{The Hamiltonian in a sector.} \phantomsection\label{n:26}The projections $Q_f=\one-\pi_X(B_f)$ commute. By (F3) there is a unit vector
+$\Omega_X\in\cH_X$ annihilated by all but two $Q_f$, and it is cyclic; so for local $x$ the vector
+$\pi_X(x)\Omega_X$ is annihilated by all but finitely many $Q_f$. Hence the $Q_f$ have a common orthonormal
+eigenbasis in which each vector is excited by finitely many of them, and $H_X=\sum_fQ_f$ is a self-adjoint operator
+with spectrum in $\{0,1,2,\dots\}$ \phantomsection\label{n:28}which implements the dynamics $\tau_t$ generated by $H$: $e^{itH_X}\pi_X(x)e^{-itH_X}=\pi_X(\tau_t(x))$.
+Let $E_X$ be its smallest eigenvalue. If $\Phi$ is a unit vector with $H_X\Phi=E_X\Phi$, then for local $x$
+\[
+\omega_\Phi(x^*[H,x])=\ip{\pi_X(x)\Phi}{(H_X-E_X)\pi_X(x)\Phi}\ge0,
+\]
+\phantomsection\label{n:36}so its state $\omega_\Phi$ is a ground state. Conversely let $\omega_\Phi$ be a ground state. Its Gelfand--Naimark--Segal Hamiltonian
+$H_\Phi\ge0$, with $H_\Phi\Phi=0$, implements the same dynamics in the irreducible representation $\pi_X$, so
+$e^{-itH_X}e^{itH_\Phi}$ is a scalar, $H_\Phi=H_X-c$. Then $H_X\Phi=c\,\Phi$ and $H_X\ge c$, whence $c=E_X$. So the
+pure ground states of type $X$ are exactly the unit vectors of $\ker(H_X-E_X)$.
+
+\emph{All ground states.} By \cref{thm:commuting} the ground states are the states which vanish on all the positive
+operators $H_L-E_L$. So they form a weak$^*$ compact face of the state space, and $\cA$ is separable. By Choquet's theorem each ground state $\omega$ is the
+barycentre of a probability measure on the extreme points of this face, which are pure states. Those of different
+types are disjoint, and the set of unit vectors of $\ker(H_X-E_X)$ modulo phases, a Polish space, maps injectively and
+continuously onto the pure ground states of type $X$; hence the inverse map is Borel \cite[Theorem~15.1]{Kec95}.
+Integrating the rank one projections against the measure gives operators
+$\rho_X$ supported on $\ker(H_X-E_X)$ with $\omega=\sum_X\Tr(\rho_X\pi_X(\cdot))$ and $\sum_X\Tr\rho_X=1$. The
+converse holds because every such state is a norm limit of convex combinations of the vector states just described
+(\cref{fig:pieces}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[dashed,thick] (0,0) -- (3.2,1.55) -- (7,1.3) (0,0) -- (3.2,-1.55) -- (7,-1.3) (7,1.3) -- (7,-1.3);
+  \fill (0,0) circle (3pt);
+  \draw[thick,fill=blue!15] (3.2,0) ellipse (0.8 and 1.55);
+  \draw[thick,fill=orange!25] (7,0) ellipse (0.8 and 1.3);
+  \node[below] at (0,-0.25) {$X=\mathbf 1$};
+  \node at (3.2,0) {$E_X=1$};
+  \node at (7,0) {$E_X=2$};
+  \node[below] at (3.2,-1.75) {$\rho_X$ on $\ker(H_X-1)$};
+  \node[below] at (7,-1.75) {$\rho_X$ on $\ker(H_X-2)$};
+\end{tikzpicture}
+\caption{The set of all ground states is the convex hull of one piece for each type $X$, the states
+$\Tr(\rho_X\pi_X(\cdot))$ with $\rho_X$ on $\ker(H_X-E_X)$. The piece of $X=\one$ is a point; the others
+are drawn as discs.}\label{fig:pieces}
+\end{figure}
+
+\emph{The energies.} By (F3), $E_{\one}=0$, a unit vector with $H_X\Phi=0$ gives the state which satisfies all
+$B_f$ and forces $X=\one$, and $E_X\le2$ by the vector $\Omega_X$. It remains to decide, for $X\neq\one$, when some unit
+vector of $\cH_X$ is excited by exactly one face $f_0$. For such a vector all edges are matched, so the circle around $f_0$
+carries no marked point, and by (F2) the tube modules which act there belong to objects $Y$ with
+$\cC(\one,F(Y))\neq0$. Projecting on one of them and applying (F4) gives $\cC(\one,F(X))\neq0$. Conversely, if
+$\cC(\one,F(X))\neq0$, take a minimal projection $p$ of type $X$ (or of the dual type) in the tube algebra of the
+unmarked circle around $f_0$. By \cite[Proposition~5.2]{BK25} there is exactly one state on the plane without the
+face $f_0$ (\cref{fig:hole}) which satisfies all other faces and has $p$ equal to $1$, and it is pure; it violates $B_{f_0}$ because
+$p$ is orthogonal to the projection of trivial type. By (F4) its representation is $\pi_X$. Finally the identity
+for $\sum_f\omega(\one-B_f)$ follows from $\rho_X$ being supported on $\ker(H_X-E_X)$, and it is at most $2$. The theorem is proved.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \foreach \i in {0,...,7} {\draw[gray!60] (\i,0) -- (\i,7) (0,\i) -- (7,\i);}
+  \fill[white] (3.02,3.02) rectangle (3.98,3.98);
+  \draw[thick,densely dashed] (3,3) rectangle (4,4);
+  \draw[very thick,blue] (3.5,3.5) circle (1.15);
+  \node at (3.5,3.5) {$f_0$};
+  \node[blue,fill=white,inner sep=1pt] at (3.5,4.65) {$p$};
+  \node[right] at (7.6,4.4) {every other face: $B_f=1$};
+  \node[right,blue] at (7.6,2.8) {no marked point on the circle};
+\end{tikzpicture}
+\caption{The converse part of the proof. On the plane without the face $f_0$ the minimal projection $p$ of type $X$
+in the tube algebra of the unmarked circle around $f_0$ selects one pure state, which violates $B_{f_0}$ and no
+other plaquette term.}\label{fig:hole}
+\end{figure}
+
+\section{Edge constraints as terms of their own}\label{sec:edges}
+
+In the model above a broken edge is paid for only through the two face terms next to it. One may also charge for it
+separately. \phantomsection\label{n:39}For $J\ge0$ put
+\[
+H_J=\sum_f(\one-B_f)+J\sum_e(\one-A_e).
+\]
+All terms commute, $H_0=H$, and ground states of $H_J$ are defined as for $H$. Hu, Geer and Wu \cite{HGW18} treat
+violated constraints by enlarging the model; here no degrees of freedom are added. \phantomsection\label{n:40}Put
+$\Theta=\bigoplus_{a\in\Irr\cC}a\otimes\bar a$, and for $X\in\Irr Z(\cC)$ let $n_X$ be the least $n\ge1$ with
+$\cC(F(X),\Theta^{\otimes(n-1)})\neq0$, where $\Theta^{\otimes0}=\one$; let $n_X=\infty$ if there is none.
+\phantomsection\label{n:41}The simple objects contained in the powers of $\Theta$ are those of the adjoint subcategory
+$\cC_{\mathrm{ad}}$ \cite[Section~3.1]{GN08}, so $n_X<\infty$ exactly when $F(X)$ contains an object of $\cC_{\mathrm{ad}}$.
+
+\begin{theorem}\label{thm:edges}
+Let $J\ge0$. A state $\omega$ is a ground state of $H_J$ if and only if $\omega=\sum_X\Tr(\rho_X\pi_X(\cdot))$ with
+positive trace class operators $\rho_X$, $\sum_X\Tr\rho_X=1$, such that $\rho_X$ is supported on
+$\ker(H_{J,X}-E_X(J))$. \phantomsection\label{n:42}Here $H_{J,X}=H_X+J\sum_e(\one-\pi_X(A_e))$, $E_{\one}(J)=0$, and
+\[
+E_X(J)=\min(n_X,\,J+2)\qquad(X\neq\one).
+\]
+Every ground state satisfies $\sum_f\omega(\one-B_f)+J\sum_e\omega(\one-A_e)\le J+2$.
+\end{theorem}
+
+For $J=0$ this is \cref{thm:main}, since $\min(n_X,2)=1$ exactly when $\cC(\one,F(X))\neq0$. We need one more fact
+about string nets.
+
+\begin{lemma}\label{lem:holes}
+Remove the interiors of $k\ge1$ faces from a large square of faces, keep all the edges, and put no marked points on
+the circles around the holes. In the skein module of this surface the type $X\in\Irr Z(\cC)$ occurs on the outer
+circle, for suitable labels, exactly when $n_X\le k$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:43}Let $\operatorname{Ind}:\cC\to Z(\cC)$ be the adjoint of $F$. As an object of $\cC$,
+$F(\operatorname{Ind}V)\cong\bigoplus_aa\otimes V\otimes\bar a$ \cite[Section~8]{Kir11}, so that
+$F(\operatorname{Ind}(\one))\cong\Theta$. The category of boundary values on a circle is equivalent to $Z(\cC)$, the circle
+with no marked point corresponding to $\operatorname{Ind}(\one)$ \cite[Section~6]{Kir11}, and the string nets on a
+surface of genus zero with boundary objects $Y_0,\dots,Y_k\in Z(\cC)$ form the space of morphisms from $\one$ to
+$Y_0\otimes\dots\otimes Y_k$, up to replacing the $Y_i$ by their duals \cite[Section~7]{Kir11}, \cite{KB10}. Hence
+$X$ occurs exactly when there is a non-zero morphism from $X$ to $\operatorname{Ind}(\one)^{\otimes k}$; the condition is
+the same for $X$ and for its dual. Duality gives $\operatorname{Ind}(V)\otimes Y\cong\operatorname{Ind}(V\otimes F(Y))$,
+so that $\operatorname{Ind}(\one)^{\otimes k}\cong\operatorname{Ind}(\Theta^{\otimes(k-1)})$, and therefore
+\[
+\operatorname{Hom}_{Z(\cC)}\bigl(X,\operatorname{Ind}(\one)^{\otimes k}\bigr)
+\cong\cC\bigl(F(X),\Theta^{\otimes(k-1)}\bigr).
+\]
+The right side is non-zero exactly when $n_X\le k$, because $\Theta$ contains $\one$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:edges}]
+\emph{Finite energy.} Take $L$, $Z$, $\mu$ and $\cB$ as in \cref{sec:ring}, and put
+$H_{J,L}=H_L+J\sum(\one-A_e)$, the sum over the edges of $L$ which are not in $Z$. The elements of $\cT_\mu$ change
+labels along $Z$ and at the outer points only, so they commute with these $A_e$; hence $H_{J,L}\in\cB$.
+\phantomsection\label{n:44}Let $m^J_{\mu,r}$ be the smallest eigenvalue of $H_{J,L}$ on the range of $z_{\mu,r}$. In
+the vector $\Psi$ of \cref{lem:cheap} all edges of $L$ outside $Z$ are matched except possibly $g$, so
+$m^J_{\mu,r}\le|P_\mu|+J+2$. As in the proof of \cref{prop:two} this gives
+\[
+\sum_{f\in L\setminus Q}\omega(\one-B_f)+J\sum_{e\in L\setminus Z}\omega(\one-A_e)\le J+2
+\]
+for every ground state $\omega$ of $H_J$, and $n$ is arbitrary.
+
+\emph{Reduction to the sectors.} The first step of the proof of \cref{thm:main} uses only that
+$\sum_f\varphi(\one-B_f)$ is finite, so a pure ground state of $H_J$ is a vector state in some $\pi_X$. The
+projections $\one-\pi_X(A_e)$ commute with each other and with the $Q_f$, and the vector $\Omega_X$ of (F3) is
+annihilated by all of them except possibly the one of the chosen edge, because every other edge lies on a face whose
+term $\Omega_X$ satisfies. So $H_{J,X}$ is a self-adjoint operator which implements the dynamics of $H_J$, and its
+spectrum is contained in the discrete set $\{k+Jl:\ k,l=0,1,2,\dots\}$. Let $E_X(J)$ be its smallest eigenvalue. The
+second and third steps of that proof apply to $H_{J,X}$ and $E_X(J)$ as they stand. It remains to compute $E_X(J)$.
+A unit vector annihilated by $H_{J,\one}$ is the one which satisfies all terms, and for $X\neq\one$ there is none, so
+$E_{\one}(J)=0$ and $E_X(J)>0$ otherwise.
+
+\emph{The type on the boundary.} \phantomsection\label{n:45}Let $X\neq\one$, let $r$ be the module of $\cT_\emptyset$ which names the sector
+$\pi_X$ in (F4), and let $\Phi\in\cH_X$ satisfy all faces outside some finite set. If $L$ is a large square around that
+set, the edges of $Z$ are matched in $\Phi$ and $z_{\emptyset,r}\Phi=\Phi$: (F4) applies to the projection of $\Phi$ on
+any module of $\cT_\emptyset$ which occurs in it, and the representations of different types are inequivalent.
+
+\emph{Upper bound.} Take such a square $L$ around the two excited faces of $\Omega_X$, and let $K_j\in\cB$ be the
+operators of \cref{lem:kraus} for $H_{J,L}$. The operator
+$\rho=\sum_j|\pi_X(K_j)\Omega_X\rangle\langle\pi_X(K_j)\Omega_X|$ is positive of trace one. The $K_j$ commute with all
+terms outside $L$, so $\rho$ pays nothing there, and inside $L$ it pays $\Tr(\rho\,\pi_X(H_{J,L}))=m^J_{\emptyset,r}$.
+Hence $E_X(J)\le m^J_{\emptyset,r}$. By the first step $m^J_{\emptyset,r}\le J+2$. If $n_X<\infty$, take $L$ with
+room for $n_X$ faces. By (F1) and \cref{lem:holes} there is a non-zero vector in the range of $z_{\emptyset,r}$ in
+which all edges are matched and only those $n_X$ faces may be excited, so $m^J_{\emptyset,r}\le n_X$.
+
+\emph{Lower bound.} Let $X\neq\one$ and let $\Phi\in\cH_X$ be a unit vector in a common eigenbasis of the $Q_f$ and
+the $\one-\pi_X(A_e)$ with $H_{J,X}\Phi=E_X(J)\Phi$. If an edge is broken in $\Phi$, the two faces next to it are
+excited, so $E_X(J)\ge J+2$. Otherwise let $k$ be the number of excited faces. Then $k\ge1$, because a vector which
+satisfies all terms belongs to $\pi_{\one}$. Take a large square $L$ around these faces. By (F4), applied to the
+projection of $\Phi$ on any module of $\cT_\emptyset$ which occurs in it, and because the representations of different
+types are inequivalent, $z_{\emptyset,r}\Phi=\Phi$. So the reduced state of $\Phi$ on $L$ is carried by vectors of
+the skein module of \cref{lem:holes} of type $X$, and therefore $k\ge n_X$. Hence $E_X(J)\ge\min(n_X,J+2)$.
+\end{proof}
+
+\begin{remark}\label{rem:edges}
+For the category of $G$-graded vector spaces $\Theta$ is a multiple of $\one$, so $n_X=1$ if $F(X)$ contains $\one$
+and $n_X=\infty$ otherwise: the charges cost $1$, and every sector with a flux costs $J+2$, its ground states keeping
+one broken edge. For the Fibonacci category $n_X\le2$ and the energies do not depend on $J$. For the Ising category
+$\cC_{\mathrm{ad}}$ is generated by $\one$ and $\psi$, and a sector with $F(X)\cong\sigma$, such as $(\sigma,\one)$,
+costs $J+2$. Values $3\le n_X<\infty$ also occur. Formanek \cite{For71} gave a finite group $G$ and an irreducible
+representation of $G$, trivial on the centre, which is not contained in the conjugation representation. Let $\cC$ be
+the category of representations of $G$, so that $\Theta$ is the conjugation representation, and let $X$ be the charge
+with $F(X)$ equal to this representation. Then $3\le n_X<\infty$, and $E_X(J)=n_X$ as soon as $J\ge n_X-2$.
+\end{remark}
+
+\section{Examples and remarks}\label{sec:examples}
+
+\Cref{tab:energies} lists the energies of \cref{thm:main} in three families of examples.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{llc}
+\toprule
+$\cC$ & $X\in\Irr Z(\cC)$ & $E_X$\\
+\midrule
+$G$-graded vector spaces & vacuum & $0$\\
+ & charge (trivial conjugacy class, irreducible representation $\neq1$) & $1$\\
+ & nontrivial conjugacy class, any representation of its centraliser & $2$\\
+Fibonacci & $(1,1)$ & $0$\\
+ & $(\tau,\tau)$ & $1$\\
+ & $(\tau,1)$ and $(1,\tau)$ & $2$\\
+$SU(2)$ at level $k$ & pair of spins $(j_1,j_2)$, $j_1=j_2=0$ & $0$\\
+ & $j_1=j_2\neq0$ & $1$\\
+ & $j_1\neq j_2$ & $2$\\
+\bottomrule
+\end{tabular}
+\caption{The ground state energies of \cref{thm:main}. For a modular category $Z(\cC)$ consists of pairs
+$(a,b)$ of simple objects with $F(a,b)=a\otimes b$.}\label{tab:energies}
+\end{table}
+
+\phantomsection\label{n:27}For the category of $SU(2)$ at level $k$ the model is a Hamiltonian lattice form of the Turaev--Viro state sum
+\cite{TV92,Kir11}, which is a model of three dimensional Euclidean quantum gravity with positive cosmological
+constant \cite{MT92}. In that reading \cref{thm:main} lists the ground states of the theory on an infinite lattice:
+one family for each of the $(k+1)^2$ pairs of spins, with at most two excited plaquettes.
+
+\begin{remark}\label{rem:far}
+For $SU(2)$ at level $k$ and $a\neq b$, two excitations on distant plaquettes, with all edges matched, can have
+total type $(a,b)$ exactly when $a-b$ is an integer (\cref{fig:su2}). Such excitations have types $(j,j)$ and $(l,l)$
+with $j,l\neq0$, and their possible total types are the simple summands of $(j,j)\otimes(l,l)$, by the fusion basis of the doubled category \cite[Section~3]{KKR10}, that is
+the pairs $(c,c')$ with $c,c'\in j\otimes l$. Here $c\in j\otimes l$ means that $c-j-l$ is an integer and
+$|j-l|\le c\le\min(j+l,k-j-l)$, so $c-c'$ is an integer. Conversely let $a-b$ be a nonzero integer, put
+\phantomsection\label{n:38}$M=\max(a,b)$, and choose $j,l$ with $j+l=M$ and $|j-l|\le\tfrac{1}{2}$. Then $j,l\neq0$, $M\le k-M$, and both $a$ and
+$b$ occur in $j\otimes l$. So for the other pairs with $a-b\notin\ZZ$ the two excited plaquettes are neighbours.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_su2}
+\caption{The numbers $E_X$ for $SU(2)$ at level $6$, $X=(a,b)$. A star marks the pairs with $a-b$ not an integer, for which two distant excited plaquettes with matched edges do not suffice (\cref{rem:far}).}\label{fig:su2}
+\end{figure}
+
+\paragraph{A computation for finite groups.} For $\cC$ the category of $G$-graded vector spaces the model can be
+written down explicitly. The site space has the basis of quadruples $(a,b,c,d)$ with $ab=cd$, and $B_f$ is the
+product of the $A_e$ over the four edges of $f$ times the average over $g\in G$ of the action which multiplies the
+label of each edge of $f$ by $g$ on the left or by $g^{-1}$ on the right, according to the side on which $f$ lies.
+For a small patch $L$ with unbroken boundary the sectors are the pairs of a conjugacy class of the holonomy of the
+\phantomsection\label{n:37}outer labels and an irreducible representation of the centraliser, and the number of times a sector occurs among
+the states with $B_f=1$ for all $f$ in a set $T$ is a character sum. This gives the smallest eigenvalue of $H_L$ in
+every sector without any skein theory. \cref{fig:groups} shows the result for seven groups, and in every sector it
+is the number $E_X$ of \cref{thm:main}. \cref{fig:spectrum} shows the whole spectrum for $G=S_3$.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_groups}
+\caption{The numbers of anyon types with least energy $0$, $1$ and $2$; the height of a bar is the number of simple objects of $Z(\cC)$. The energies are the smallest eigenvalues of $H_L$ for a patch of $2\times1$ faces, computed from the definition of the model. For $\mathbb Z_2$, $\mathbb Z_3$ and $S_3$ a patch of $2\times2$ faces gives the same.}\label{fig:groups}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_spectrum}
+\caption{The spectrum of $H_L$ in each of the eight sectors, for the $S_3$-graded vector spaces and a patch $L$ of $2\times2$ faces with unbroken boundary. The number beside a dot is the number of times the sector occurs at that eigenvalue, for one labelling of the outer points with holonomy in its class; $s_i$ and $r_i$ are the fluxes of the reflections and of the rotations, with the characters of their centralisers. The smallest eigenvalue (circled) is $0$ for the vacuum, $1$ for the two charges and $2$ for the five fluxes.}\label{fig:spectrum}
+\end{figure}
+
+String-net states of the Fibonacci category have been prepared on superconducting processors \cite{Xu24,Min24},
+on other lattices than the one used here. The finite statement behind \cref{thm:main}, \cref{lem:cheap}, suggests a
+measurement for a square patch: hold the boundary spins in a given sector and lower the energy of the interior. For
+a sector with unbroken boundary the minimum is at most two plaquettes (\cref{lem:cheap}), and on the infinite lattice a
+$(\tau,1)$ excitation cannot be confined to a single plaquette while a $(\tau,\tau)$ excitation can
+(\cref{thm:main}).
+
+\section*{Open problems}
+
+We end with four questions, and with each we say where the argument stops.
+
+\begin{question}[Gapped physical boundaries]
+Take a half plane with a boundary given by a module category, in the sense of Kitaev and Kong \cite{KK12}. Which
+states are ground states?
+\end{question}
+\Cref{thm:commuting} applies here. The proof of \cref{thm:main} stops because the sector theory of \cite{BK25} is for
+the full plane, and because a square which touches the physical boundary has another boundary algebra.
+
+\begin{question}[Separate vertex terms]
+On the honeycomb lattice, with labels on the edges and a term of weight $J$ for the fusion rule at each
+vertex, a violated vertex lies on three faces. Is $E_X=\min(n_X,J+3)$ there?
+\end{question}
+The argument of \cref{sec:edges} suggests this formula. The sector theory which we use \cite{BK25} is
+written for the square lattice.
+
+\begin{question}[Perturbations]
+Do the sectors survive in the ground states of a perturbation which keeps the gap?
+\end{question}
+For abelian quantum double models the superselection structure is stable \cite{CNN20}. \Cref{lem:kraus} uses
+commutation at every step, so another tool is needed.
+
+\begin{question}[Three dimensions]
+Which are the ground states of the Walker--Wang models \cite{WW12}?
+\end{question}
+\Cref{thm:commuting} holds in any dimension. But loop excitations cost an energy which grows with their length, so
+there is no reason for a bound like \cref{lem:cheap} to hold uniformly in the size of the region.
+
+\section*{Code and data availability}
+The theorems do not use a computation. The programs which compute the numbers in \cref{fig:groups,fig:spectrum} and
+draw eleven of the figures, and one which counts the lowest energies of \cref{sec:edges} on small patches
+for $G$-graded vector spaces (\texttt{check\_edges.py}), are with the source files and the compiled paper at
+\url{https://github.com/yspennstate/levin-wen-ground-states}.
+Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude
+(Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent
+memory in which agents record claims, proofs, failed attempts and methods, described
+in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems.  Claude Sonnet 5.6 (Anthropic) produced the proofs, text, programs and figures of this paper under the author's direction. Other instances of Claude Sonnet 5.6 checked the proofs. The Hamiltonian is Levin and Wen's \cite{LW05}, and the sector theory used is that of Bols and Kj{\ae}r \cite{BK25}. The theorems on string nets on surfaces used here are those of
+Kirillov, and of Balsam and Kirillov \cite{Kir11,KB10}. The classification for
+abelian quantum double models, and the plan of comparing the energy inside a region with the charge seen on its
+boundary, are due to Cha, Naaijkens and Nachtergaele \cite{CNN18}. The statements presented as new are
+\cref{thm:main,thm:commuting,thm:edges}, \cref{lem:cheap,lem:holes} and \cref{prop:two}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem[AFH07]{AFH07} R.~Alicki, M.~Fannes and M.~Horodecki, A statistical mechanics view on Kitaev's proposal for
+quantum memories, \emph{J.~Phys.~A} \textbf{40} (2007), 6451--6467. \url{https://doi.org/10.1088/1751-8113/40/24/012}
+\bibitem[BK25]{BK25} A.~Bols and B.~Kj{\ae}r, Sector theory of Levin--Wen models I: classification of anyon
+sectors, \emph{Comm.~Math.~Phys.} \textbf{408} (2026), article 10, arXiv:2511.21521; statement numbers are those of
+version 3 on arXiv. \url{https://doi.org/10.1007/s00220-026-05774-3}
+\bibitem[BKR78]{BKR78} O.~Bratteli, A.~Kishimoto and D.~W.~Robinson, Ground states of quantum spin systems,
+\emph{Comm.~Math.~Phys.} \textbf{64} (1978), 41--48. \url{https://doi.org/10.1007/BF01940760}
+\bibitem[BR87]{BR87} O.~Bratteli and D.~W.~Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 1},
+2nd ed., Springer, Berlin, 1987.
+\bibitem[BR97]{BR97} O.~Bratteli and D.~W.~Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2},
+2nd ed., Springer, 1997.
+\bibitem[CNN18]{CNN18} M.~Cha, P.~Naaijkens and B.~Nachtergaele, The complete set of infinite volume ground states
+for Kitaev's abelian quantum double models, \emph{Comm.~Math.~Phys.} \textbf{357} (2018), 125--157.
+\url{https://doi.org/10.1007/s00220-017-2989-4}
+\bibitem[CNN20]{CNN20} M.~Cha, P.~Naaijkens and B.~Nachtergaele, On the stability of charges in infinite quantum
+spin systems, \emph{Comm.~Math.~Phys.} \textbf{373} (2020), 219--264. \url{https://doi.org/10.1007/s00220-019-03630-1}
+\bibitem[For71]{For71} E.~Formanek, The conjugation representation and fusionless extensions,
+\emph{Proc. Amer. Math. Soc.} \textbf{30} (1971), 73--74.
+
+\bibitem[FW95]{FW95} M.~Fannes and R.~F.~Werner, Boundary conditions for quantum lattice systems,
+\emph{Helv.~Phys.~Acta} \textbf{68} (1995), 635--657, arXiv:cond-mat/9504090.
+\url{https://doi.org/10.5169/seals-116758}
+\bibitem[GN08]{GN08} S.~Gelaki and D.~Nikshych, Nilpotent fusion categories,
+\emph{Adv. Math.} \textbf{217} (2008), 1053--1071.
+
+\bibitem[HGW18]{HGW18} Y.~Hu, N.~Geer and Y.-S.~Wu, Full dyon excitation spectrum in extended
+Levin--Wen models, \emph{Phys. Rev. B} \textbf{97} (2018), 195154.
+
+\bibitem[Ham24]{Ham24} M.~Hamdan, \emph{Infinite volume ground states in the non-abelian quantum double model},
+PhD thesis, Cardiff University, 2024. \url{https://orca.cardiff.ac.uk/id/eprint/176342/}
+
+\bibitem[Izu00]{Izu00} M.~Izumi, The structure of sectors associated with Longo--Rehren inclusions I. General theory,
+\emph{Comm.~Math.~Phys.} \textbf{213} (2000), 127--179. \url{https://doi.org/10.1007/s002200000234}
+\bibitem[JNPW23]{JNPW23} C.~Jones, P.~Naaijkens, D.~Penneys and D.~Wallick, Local topological order and boundary
+algebras, \emph{Forum Math.~Sigma} \textbf{13} (2025), e135, arXiv:2307.12552.
+\bibitem[KB10]{KB10} A.~Kirillov,~Jr. and B.~Balsam, Turaev--Viro invariants as an extended TQFT,
+2010, arXiv:1004.1533.
+
+\bibitem[Kec95]{Kec95} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics~156,
+Springer, New York, 1995.
+\bibitem[Kir11]{Kir11} A.~Kirillov,~Jr., String-net model of Turaev--Viro invariants, 2011, arXiv:1106.6033.
+\bibitem[Kja26]{Kja26} B.~B.~Kj{\ae}r, \emph{Mathematics of Topological Order: Superselection Sector Theory of
+Levin--Wen Models}, PhD thesis, University of Copenhagen, 2026.
+\bibitem[KK12]{KK12} A.~Kitaev and L.~Kong, Models for gapped boundaries and domain walls,
+\emph{Comm.~Math.~Phys.} \textbf{313} (2012), 351--373. \url{https://doi.org/10.1007/s00220-012-1500-5}
+\bibitem[KKR10]{KKR10} R.~Koenig, G.~Kuperberg and B.~W.~Reichardt, Quantum computation with Turaev--Viro codes,
+\emph{Ann.~Physics} \textbf{325} (2010), 2707--2749. \url{https://doi.org/10.1016/j.aop.2010.08.001}
+\bibitem[LW05]{LW05} M.~A.~Levin and X.-G.~Wen, String-net condensation: a physical mechanism for topological
+phases, \emph{Phys.~Rev.~B} \textbf{71} (2005), 045110. \url{https://doi.org/10.1103/PhysRevB.71.045110}
+\bibitem[Min24]{Min24} Z.~K.~Minev, K.~Najafi, S.~Majumder, J.~Wang, A.~Stern, E.-A.~Kim, C.-M.~Jian and G.~Zhu,
+Realizing string-net condensation: Fibonacci anyon braiding for universal gates and sampling chromatic polynomials,
+\emph{Nature Commun.} \textbf{16} (2025), 6225, arXiv:2406.12820.
+\bibitem[MT92]{MT92} S.~Mizoguchi and T.~Tada, Three-dimensional gravity from the Turaev--Viro invariant,
+\emph{Phys.~Rev.~Lett.} \textbf{68} (1992), 1795--1798. \url{https://doi.org/10.1103/PhysRevLett.68.1795}
+\bibitem[Mug03]{Mug03} M.~M\"uger, From subfactors to categories and topology II: the quantum double of tensor
+categories and subfactors, \emph{J.~Pure Appl.~Algebra} \textbf{180} (2003), 159--219.
+\url{https://doi.org/10.1016/S0022-4049(02)00248-7}
+\bibitem[Shm26]{Shm26} Y.~Shmalo, \emph{Ground states of Kitaev's quantum double models for every finite group},
+2026. \url{https://github.com/yspennstate/quantum-double-ground-states/tree/bb2621cdfd2a}.
+
+\bibitem[TV92]{TV92} V.~G.~Turaev and O.~Ya.~Viro, State sum invariants of 3-manifolds and quantum $6j$-symbols,
+\emph{Topology} \textbf{31} (1992), 865--902. \url{https://doi.org/10.1016/0040-9383(92)90015-A}
+\bibitem[WW12]{WW12} K.~Walker and Z.~Wang, $(3+1)$-TQFTs and topological insulators, \emph{Front.~Phys.}
+\textbf{7} (2012), 150--159. \url{https://doi.org/10.1007/s11467-011-0194-z}
+\bibitem[Xu24]{Xu24} S.~Xu, Z.-Z.~Sun, K.~Wang, H.~Li, Z.~Zhu, H.~Dong, J.~Deng, X.~Zhang, J.~Chen, Y.~Wu,
+C.~Zhang, F.~Jin, X.~Zhu, Y.~Gao, A.~Zhang, N.~Wang, Y.~Zou, Z.~Tan, F.~Shen, J.~Zhong, Z.~Bao, W.~Li, W.~Jiang,
+L.-W.~Yu, Z.~Song, P.~Zhang, L.~Xiang, Q.~Guo, Z.~Wang, C.~Song, H.~Wang and D.-L.~Deng, Non-Abelian braiding of
+Fibonacci anyons with a superconducting processor, \emph{Nature Physics} \textbf{20} (2024), 1469--1475.
+\url{https://doi.org/10.1038/s41567-024-02529-6}
+\bibitem[MB1]{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+The third column lists the sections in which a symbol is used, the last one the page where it is defined.
+Letters which are used in one proof only are introduced there.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}l@{}}
+\toprule
+symbol & meaning & used in sections & defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$x$ & a local observable & \ref{sec:intro}, \ref{sec:commuting}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges} & \hyperref[n:1]{p.~\pageref*{n:1}}\\
+$f$, $v$, $e$ & a face, a vertex and an edge of the lattice & \ref{sec:intro}, \ref{sec:commuting}, \ref{sec:model}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:2]{p.~\pageref*{n:2}}\\
+$h_s$, $t$, $s$, $I$ & a term outside $L$, indices of terms, their index set & \ref{sec:commuting} & \hyperref[n:3]{p.~\pageref*{n:3}}\\
+$\omega$, $x^*$ & a state, the adjoint of $x$ & \ref{sec:intro}, \ref{sec:commuting}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges} & \hyperref[n:4]{p.~\pageref*{n:4}}\\
+$\one$, $\Tr$, $\ZZ$ & unit (of an algebra or of $\cC$), trace, the integers & \ref{sec:intro}, \ref{sec:commuting}, \ref{sec:model}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:2]{p.~\pageref*{n:2}}\\
+$H$, $B_f$ & Hamiltonian, face projection & \ref{sec:intro}, \ref{sec:commuting}, \ref{sec:model}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:2]{p.~\pageref*{n:2}}\\
+$F$, $Z(\cC)$, $X$ & forgetful functor, Drinfeld centre, simple object of the centre & \ref{sec:intro}, \ref{sec:model}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:5]{p.~\pageref*{n:5}}\\
+$\pi_X$, $H_X$, $E_X$ & sector representation, its Hamiltonian, its smallest eigenvalue & \ref{sec:intro}, \ref{sec:model}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:6]{p.~\pageref*{n:6}}\\
+$\rho_X$ & density matrix of a ground state in sector $X$ & \ref{sec:intro}, \ref{sec:proof}, \ref{sec:edges} & \hyperref[n:7]{p.~\pageref*{n:7}}\\
+$\tau$ & the other simple object of the Fibonacci category & \ref{sec:intro}, \ref{sec:examples} & \hyperref[n:8]{p.~\pageref*{n:8}}\\
+$G$ & a finite group & \ref{sec:intro}, \ref{sec:examples} & \hyperref[n:9]{p.~\pageref*{n:9}}\\
+$\Lambda$, $\cA$, $\cA_R$ & set of sites, quasi-local algebra, operators on the sites of $R$ & \ref{sec:commuting}, \ref{sec:model}, \ref{sec:ring}, \ref{sec:proof} & \hyperref[n:10]{p.~\pageref*{n:10}}\\
+$h_t$, $R_t$ & commuting terms and their supports & \ref{sec:commuting} & \hyperref[n:10]{p.~\pageref*{n:10}}\\
+$H_L$, $R$ & sum of the terms in $L$, its support & \ref{sec:commuting}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:11]{p.~\pageref*{n:11}}\\
+$\cB$, $z_r$, $m_r$ & algebra blind to the outside, its minimal central projections, least energies & \ref{sec:commuting}, \ref{sec:ring}, \ref{sec:edges} & \hyperref[n:12]{p.~\pageref*{n:12}}\\
+$E^{\cB}_L$, $E_L$, $K_j$ & lowest value on $\cB$, Kraus operators which reach it & \ref{sec:commuting}, \ref{sec:proof}, \ref{sec:edges} & \hyperref[n:13]{p.~\pageref*{n:13}}\\
+$\xi_r$ & unit eigenvector of $h_r$ with its smallest eigenvalue & \ref{sec:commuting} & \hyperref[n:30]{p.~\pageref*{n:30}}\\
+$\partial L$ & sites of $R$ which terms outside $L$ also act on & \ref{sec:commuting}, \ref{sec:edges} & \hyperref[n:31]{p.~\pageref*{n:31}}\\
+$S$ & finite support of a local observable & \ref{sec:commuting} & \hyperref[n:32]{p.~\pageref*{n:32}}\\
+$\cC$, $\Irr\cC$ & unitary fusion category, a set of representatives of its simple objects & \ref{sec:intro}, \ref{sec:model}, \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:14]{p.~\pageref*{n:14}}\\
+$d_a$, $D^2$ & dimension of $a$, sum of the $d_a^2$ & \ref{sec:model} & \hyperref[n:14]{p.~\pageref*{n:14}}\\
+$a$, $b$, $\psi$ & edge labels and the morphism at a site & \ref{sec:model} & \hyperref[n:15]{p.~\pageref*{n:15}}\\
+$\cH_v$ & space of a site & \ref{sec:model} & \hyperref[n:15]{p.~\pageref*{n:15}}\\
+$A_e$ & projection onto the states in which the edge $e$ is closed & \ref{sec:model}, \ref{sec:ring}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:16]{p.~\pageref*{n:16}}\\
+$C$, $\Sigma_C$ & region of the lattice and its surface & \ref{sec:model}, \ref{sec:ring}, \ref{sec:edges} & \hyperref[n:17]{p.~\pageref*{n:17}}\\
+$A(\Sigma_C)$ & skein module of the surface & \ref{sec:model}, \ref{sec:edges} & \hyperref[n:18]{p.~\pageref*{n:18}}\\
+$L$, $V$, $Z$ & square of faces, its vertices, its boundary edges & \ref{sec:ring}, \ref{sec:proof}, \ref{sec:edges}, \ref{sec:examples} & \hyperref[n:19]{p.~\pageref*{n:19}}\\
+$\mu$, $A_\mu$ & set of broken edges of $Z$, the projection on it & \ref{sec:ring}, \ref{sec:edges} & \hyperref[n:20]{p.~\pageref*{n:20}}\\
+$\Gamma_\mu$ & region made of the vertices of $Z$ and the unbroken edges & \ref{sec:ring} & \hyperref[n:33]{p.~\pageref*{n:33}}\\
+$\cT_\mu$ & boundary algebra & \ref{sec:commuting}, \ref{sec:ring}, \ref{sec:edges} & \hyperref[n:21]{p.~\pageref*{n:21}}\\
+$w_i$ & type of the $i$-th unbroken arc & \ref{sec:ring} & \hyperref[n:22]{p.~\pageref*{n:22}}\\
+$z_{\mu,r}$, $m_{\mu,r}$ & minimal central projections of the square and their least energies & \ref{sec:ring}, \ref{sec:edges} & \hyperref[n:23]{p.~\pageref*{n:23}}\\
+$P_\mu$ & faces of $L$ with an edge in $\mu$ & \ref{sec:ring}, \ref{sec:edges} & \hyperref[n:24]{p.~\pageref*{n:24}}\\
+$Q$ & set of faces of $L$ with an edge in $Z$ & \ref{sec:ring} & \hyperref[n:34]{p.~\pageref*{n:34}}\\
+$\varphi$ & a pure ground state & \ref{sec:proof} & \hyperref[n:25]{p.~\pageref*{n:25}}\\
+$Q_f$, $\Omega_X$ & excitation projection at $f$, cyclic vector of sector $X$ & \ref{sec:proof}, \ref{sec:edges} & \hyperref[n:26]{p.~\pageref*{n:26}}\\
+$W$ & finite set of faces carrying almost all the excitation & \ref{sec:proof} & \hyperref[n:35]{p.~\pageref*{n:35}}\\
+$\omega_\Phi$ & state given by a zero energy vector $\Phi$ of a sector & \ref{sec:proof} & \hyperref[n:36]{p.~\pageref*{n:36}}\\
+$k$, $j_1$, $j_2$ & level and spins of $SU(2)_k$ & \ref{sec:examples} & \hyperref[n:27]{p.~\pageref*{n:27}}\\
+$T$ & set of faces on which $B_f=1$ & \ref{sec:examples} & \hyperref[n:37]{p.~\pageref*{n:37}}\\
+$M$ & the larger of the two integers $a$ and $b$ & \ref{sec:examples} & \hyperref[n:38]{p.~\pageref*{n:38}}\\
+$\tau_t$ & the dynamics generated by $H$ & \ref{sec:proof} & \hyperref[n:28]{p.~\pageref*{n:28}}\\
+$J$, $H_J$ & weight of an edge term; the Hamiltonian with edge terms & \ref{sec:edges} & \hyperref[n:39]{p.~\pageref*{n:39}}\\
+$\Theta$, $n_X$ & sum of $a\otimes\bar a$; least number of excited faces with no broken edge & \ref{sec:edges} & \hyperref[n:40]{p.~\pageref*{n:40}}\\
+$\cC_{\mathrm{ad}}$ & adjoint subcategory of $\cC$ & \ref{sec:edges} & \hyperref[n:41]{p.~\pageref*{n:41}}\\
+$H_{J,X}$, $E_X(J)$ & Hamiltonian with edge terms in the sector $X$, its smallest eigenvalue & \ref{sec:edges} & \hyperref[n:42]{p.~\pageref*{n:42}}\\
+$\operatorname{Ind}$ & adjoint of the forgetful functor $F$ & \ref{sec:edges} & \hyperref[n:43]{p.~\pageref*{n:43}}\\
+$H_{J,L}$, $m^J_{\mu,r}$ & terms of $H_J$ on a square, smallest eigenvalue on a sector & \ref{sec:edges} & \hyperref[n:44]{p.~\pageref*{n:44}}\\
+$\Phi$, $r$ & a vector of $\cH_X$; the module of $\cT_\emptyset$ which names $\pi_X$ & \ref{sec:edges} & \hyperref[n:45]{p.~\pageref*{n:45}}\\
+\end{longtable}}
+
+\end{document}

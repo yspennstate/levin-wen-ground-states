@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\fill[gray!22,rounded corners=14pt] (0,0) rectangle (4,3.2);
+\draw[very thick,rounded corners=14pt] (0,0) rectangle (4,3.2);
+\fill[white,rounded corners=9pt] (1.2,1.15) rectangle (2.8,2.05);
+\draw[very thick,rounded corners=9pt] (1.2,1.15) rectangle (2.8,2.05);
+\fill[blue!70!black] (2,2.05) circle (2pt) (2,1.15) circle (2pt);
+\node at (2,1.6) {$f_0\cup f_1$};
+\node[above,blue!70!black] at (2,2.1) {two halves of $g$};
+\node at (2,0.55) {type $X$ and its dual};
+\node at (2,-0.5) {$\mu=\emptyset$: an annulus};
+\begin{scope}[xshift=6.6cm,yshift=0.35cm]
+\fill[gray!22] (1.2,1.2) circle (1.05); \draw[very thick] (1.2,1.2) circle (1.05);
+\fill (1.2,1.2) circle (2.4pt);
+\draw (1.2,1.2)--(0.15,1.2) (1.2,1.2)--(1.2,0.15);
+\draw[red!75!black,thick] (1.2,1.2)--(2.25,1.2) (1.2,1.2)--(1.2,2.25);
+\fill[blue!70!black] (0.15,1.2) circle (2pt) (1.2,0.15) circle (2pt);
+\fill[red!75!black] (2.25,1.2) circle (2pt) (1.2,2.25) circle (2pt);
+\node[left] at (0.1,1.2) {$\mathbf 1$}; \node[below] at (1.2,0.1) {$w_i$};
+\node[above] at (1.2,2.3) {$\mathbf 1$}; \node[right] at (2.3,1.2) {$w_i$};
+\node at (1.2,-0.85) {a corner with both edges broken: a disc};
+\end{scope}
+\end{tikzpicture}

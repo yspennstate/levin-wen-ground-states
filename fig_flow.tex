@@ -1,0 +1,9 @@
+\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,inner sep=5pt,text width=10.4cm,font=\small}]
+\node[box] (b0) at (0,-0.00) {a pure ground state lives in one sector representation $\pi_X$\\(\cref{prop:two} and (F4))};
+\node[box] (b1) at (0,-1.65) {there the ground states are the lowest eigenvectors of $H_X$\\(irreducibility)};
+\node[box] (b2) at (0,-3.30) {every ground state is a barycentre of pure ones\\(\cref{thm:commuting}, Choquet)};
+\node[box] (b3) at (0,-4.95) {the lowest eigenvalue $E_X$ is $0$, $1$ or $2$, according to $X$\\((F2), (F3), (F4))};
+\draw[-{Stealth},thick] (b0)--(b1);
+\draw[-{Stealth},thick] (b1)--(b2);
+\draw[-{Stealth},thick] (b2)--(b3);
+\end{tikzpicture}
